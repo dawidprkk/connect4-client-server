@@ -1,0 +1,16 @@
+[project]
+name = "connect4"
+version = "0.1.0"
+description = "Connect4 game with terminal UI and server implementation."
+readme = "README.md"
+requires-python = ">=3.9"
+
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest >= 7.0.0"
+]
+
+[project.scripts]
+connect4 = "connect4.__main__:main"
