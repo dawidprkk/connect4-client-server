@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 
 from connect4.server.game_server import GameServer
 from connect4.server.exceptions import IncorrectGameStateException
-from connect4.server.models import GameStatus, GameState, MoveRequest, MoveResponse, PlayerInfo, Checker
+from connect4.server.models import GameStatus, GameState, MoveRequest, MoveSuccessResponse, MoveFailureResponse, PlayerInfo, Checker
 
 
 
@@ -57,7 +57,7 @@ def test_make_move_success():
     move_request = MoveRequest(player_id=player.id, column=3)
     response = game_server.make_move(move_request)
     
-    assert isinstance(response, MoveResponse)
+    assert isinstance(response, (MoveSuccessResponse, MoveFailureResponse))
     assert hasattr(response, 'success')
 
 
