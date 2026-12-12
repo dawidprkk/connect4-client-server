@@ -218,3 +218,5 @@ __marimo__/
 .idea/
 .python-version
 connect4.iml
+# macOS
+.DS_Store
